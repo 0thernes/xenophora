@@ -1,0 +1,13 @@
+# XENOPHORA (`0thernes/xenophora`)
+
+> Bare-metal WebGL2 / GLSL ES 3.00 4D non-Euclidean piezo-optical manifold & operator-split Complex Ginzburg–Landau PDE engine with zero external dependencies.
+
+- [README.md](README.md): Overview, six 4D specimens, multi-pass GPU pipeline, controls, and tests
+- [AGENTS.md](AGENTS.md): Canonical contributor & agent rules (Build Standard v1.2.0)
+- [CLAIMS.md](CLAIMS.md): Falsifiable technical claims and refutation criteria
+- [LIMITATIONS.md](LIMITATIONS.md): Scope boundaries and real-vs-metaphor disclosures
+- [REPLICATION.md](REPLICATION.md): Clean-clone verification protocol
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): 14-FBO pipeline and Web Audio modal graph
+- [docs/PAPERS.md](docs/PAPERS.md): 19 foundational academic citations mapped to modules
+- [SECURITY.md](SECURITY.md): Security policy
+- [CITATION.cff](CITATION.cff): Machine-readable citation metadata

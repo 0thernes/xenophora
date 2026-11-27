@@ -1,0 +1,5 @@
+---
+description: Canonical Build Standard v1.2.0 rules for XENOPHORA
+alwaysApply: true
+---
+Follow `AGENTS.md` strictly: commit straight to `main`, never add R4 banned files, preserve zero-dependency WebGL2/GLSL ES 3.00 architecture and ANGLE loop guards, and verify with `npm test`.
