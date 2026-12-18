@@ -99,3 +99,39 @@ test('All 6 regimes build valid raymarch and 1x1 raypick shaders with ESSL & ANG
     assert.ok(rp.includes('uPickNdc'), `RAYPICK_${id}: missing uPickNdc cursor pick uniform`);
   }
 });
+
+test('Stuart-Landau reaction follows the homogeneous complex ODE', () => {
+  // Evaluate the scalar GLSL expressions and the column-major rotation on CPU.
+  const reaction = PDE_STEP_FS.match(/float r2 = dot\(A1, A1\);([\s\S]*?)vec2 Anext = mat2\(([^)]+)\) \* \(A1 \* \(([^)]+)\)\);/);
+  assert.ok(reaction, 'Expected scalar reaction followed by a mat2 rotation');
+  const step = new Function('r2', 'dt', 'c2', `
+    const { exp, log, sqrt, max, cos, sin } = Math;
+    ${reaction[1].replace(/\bfloat\s+/g, 'let ')}
+    return { matrix: [${reaction[2]}], scale: ${reaction[3]} };
+  `);
+  function advance([x, y], dt, c2) {
+    const { matrix: [a, b, c, d], scale } = step(x*x + y*y, dt, c2);
+    return [scale * (a*x + c*y), scale * (b*x + d*y)];
+  }
+  function near(actual, expected, tolerance = 1e-9) {
+    assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} != ${expected}`);
+  }
+  const uniform = advance([1, 0], 0.02, 1);
+  near(Math.atan2(uniform[1], uniform[0]), -0.02);
+  for (const rho of [0, 1e-10, 0.25, 1, 1.6]) {
+    for (const c2 of [-1.8, 0, 1]) {
+      for (const dt of [0, 1e-8, 0.0001, 0.02, 0.032]) {
+        const initial = [Math.sqrt(rho), 0];
+        const actual = advance(initial, dt, c2);
+        const factor = 1 + rho * Math.expm1(2 * dt);
+        const amplitude = initial[0] * Math.exp(dt) / Math.sqrt(factor);
+        const phase = -0.5 * c2 * Math.log1p(rho * Math.expm1(2 * dt));
+        near(actual[0], amplitude * Math.cos(phase));
+        near(actual[1], amplitude * Math.sin(phase));
+        const composed = advance(advance(initial, dt/2, c2), dt/2, c2);
+        near(composed[0], actual[0]);
+        near(composed[1], actual[1]);
+      }
+    }
+  }
+});

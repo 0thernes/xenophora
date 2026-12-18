@@ -109,9 +109,13 @@ void main() {
   float r = sqrt(max(r2, 1e-8));
   float e2 = exp(-2.0 * dt);
   float rNext = r / sqrt(e2 + r2 * (1.0 - e2));
-  float dPhi = -c2 * r2 * dt * 1.4;
+  // Integral of r(t)^2. Series expansions avoid cancellation near zero.
+  float growth = 2.0 * dt < 1e-3 ? 2.0 * dt * (1.0 + dt) : (1.0 - e2) / e2;
+  float x = r2 * growth;
+  float logFactor = x < 1e-3 ? x * (1.0 - 0.5 * x) : log(1.0 + x);
+  float dPhi = -0.5 * c2 * logFactor;
   float cp = cos(dPhi), sp = sin(dPhi);
-  vec2 Anext = mat2(cp, -sp, sp, cp) * (A1 * (rNext / r));
+  vec2 Anext = mat2(cp, sp, -sp, cp) * (A1 * (rNext / r));
 
   // Interactive spiral singularity / soliton pulse injection!
   if (uInjectStrength > 0.001) {

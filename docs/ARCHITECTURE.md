@@ -85,7 +85,7 @@ Forward-Euler integration of the Complex Ginzburg–Landau equation suffers from
 
 1. **9-Point Isotropic Complex Diffusion:** Uses maximally rotationally symmetric weights (`0.2` cardinals, `0.05` diagonals, `-1.0` center) with damped imaginary dispersion (`diffReal = 0.26`, `diffImag = 0.11 * clamp(c1, -1.5, 1.5)`).
 2. **Exact Analytical Stuart–Landau Reaction:** Integrates $\frac{dA}{dt} = A - (1 + i c_2)|A|^2 A$ in closed form:
-   $$r_{\text{next}} = \frac{r}{\sqrt{e^{-2\Delta t} + r^2(1 - e^{-2\Delta t})}}, \qquad \Delta\phi = -c_2 r^2 \Delta t$$
+   $$r_{\text{next}} = \frac{r}{\sqrt{e^{-2\Delta t} + r^2(1 - e^{-2\Delta t})}}, \qquad \Delta\phi = -\frac{c_2}{2}\log(1+r^2(e^{2\Delta t}-1))$$
    eliminating radial overshoot completely and guaranteeing smooth, perpetual spiral waves and sparse defect cores.
 
 ---
